@@ -5,7 +5,7 @@
 create database ventas_tech_deb
 go
 
-use ventas_tech_deb
+use ventas_tech_db
 go
 
 -- ==========================================
