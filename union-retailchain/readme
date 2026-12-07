@@ -1,0 +1,15 @@
+## ¿Cuántas filas devuelve cada consulta y por qué son distintas? Explicá con ejemplos concretos de los datos qué filas se eliminaron con UNION.## 
+1. La consulta con UNION devuelve 11 filas y con UNION ALL devuelve 14 filas. Son distintas porque UNION ALL une todos los registros de ambas tablas sin filtrar, mientras que UNION elimina las filas exactamente duplicadas. En este caso se eliminaron 3 filas repetidas correspondientes a los productos 103,104 y 106 
+##¿Por qué UNION ALL es más eficiente que UNION? ¿Qué operación adicional realiza UNION internamente que consume más recursos?##
+La operación adicional que realiza UNION internamente  consume más recursos por que debe leer, cruzar  y descartas datos , por l cual todo ese trabajo es mas costoso, UnionAll es mas rapido por que trae todo
+•  Para detectar y eliminar los duplicados, el motor de base de datos debe realizar internamente una operación adicional de ordenamiento (SORT) o agrupamiento/hash (HASH / DISTINCT) sobre todo el conjunto de resultados combinados.
+• Este proceso de comparar fila por fila para descartar repetidos consume mucha memoria RAM y CPU (y tiempo de procesamiento). En cambio, UNION ALL simplemente concatena una tabla debajo de la otra sin revisar ni ordenar nada.
+## ¿En qué casos de negocio usarías cada uno? Dá al menos dos ejemplos reales distintos a los del ejercicio. ##
+Ejemplo Union:
+• Situación: Una empresa organizó dos capacitaciones o webinars gratuitos (asistentes_webinar_marzo y asistentes_webinar_abril) y quiere armar una única base de datos con todas las personas interesadas para enviarles un certificado o una encuesta general.
+• Por qué UNION: Ninguna de las dos tablas tiene la lista completa por sí sola. Además, muchas personas asistieron a ambos eventos. Usando UNION, obtenés el padrón completo de asistentes únicos sin que nadie figure dos veces en el listado.
+Ejemplo Union All
+• Situación: Una empresa tiene 2 tablas 1- factura  y 2- notas de credito , ambas con los datos id cliente , fecha  y monto
+• Por qué UNION all : para tener el universo de moviemieno del cliente
+## ¿Qué pasa si las columnas de ambas consultas no coinciden en número o tipo? ¿Qué error genera SQL? ##
+Si las columnas de ambas consultas no coinciden en cantidad o tipo de dato, SQL detiene la ejecución y arroja un error de sintaxis o conversión, sin devolver ningún resultado.
