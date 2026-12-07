@@ -12,4 +12,4 @@ Ejemplo Union All
 • Situación: Una empresa tiene 2 tablas 1- factura  y 2- notas de credito , ambas con los datos id cliente , fecha  y monto
 • Por qué UNION all : para tener el universo de moviemieno del cliente
 ## ¿Qué pasa si las columnas de ambas consultas no coinciden en número o tipo? ¿Qué error genera SQL? ##
-Si las columnas de ambas consultas no coinciden en cantidad o tipo de dato, SQL detiene la ejecución y arroja un error de sintaxis o conversión, sin devolver ningún resultado.
+El error se produce porque las consultas tienen distinto número de columnas (la cantidad debe ser exactamente igual en ambas). En cambio, si difieren en el tipo de dato, muchas veces el motor intenta resolverlo mediante conversión implícita.
