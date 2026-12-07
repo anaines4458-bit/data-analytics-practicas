@@ -4,7 +4,6 @@
 -- Fecha: [Fecha de entrega]
 -- tablas usadas inventario_sucursal_norte  y inventario_sucursal_sur;
 
-SELECT * from inventario_sucursal_norte
 -- ══════════════════════════════════════════
 
 -- ── CONSULTA 1: UNION ────────────────────
